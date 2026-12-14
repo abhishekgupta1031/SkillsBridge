@@ -15,23 +15,27 @@ function AddProjectModel({setIsModelOpen}) {
     description: "",
     budget:"",
     category:"",
-    requiredSkill: [],
+    requiredSkills: ["JavaScript", "TypeScript"],
     deadline: "",
+    requiredSkillsCurrent: "",
   });
   function handleChange(e){
     const {name,value} =e.target;
     setProject({ ...project,[name]: value});
   }
-  function handleAddSkill(skill){
+  function handleAddSkill(){
+    const skill = project.requiredSkillsCurrent;
+    if(!skill) return;
     setProject({
       ...project,
-      requiredSkill: [...project.requiredSkill,skill],
+      requiredSkills: [...project.requiredSkills,skill],
+      requiredSkillsCurrent: "",
     });
   }
   function removeSkill(index){
     setProject({
       ...project,
-      requiredSkill:project.requiredSkills.filter((_, curr)=> curr!= index),
+      requiredSkills:project.requiredSkills.filter((_, curr)=> curr!= index),
     });
   }
   function handleModelClose(){
@@ -47,7 +51,16 @@ function AddProjectModel({setIsModelOpen}) {
     }catch (err){
       console.log(err);
   alert("Some Error Occurred");
+  }
 }
+
+function handleKeyPress(e){
+  if(e.key == "Enter") {
+    e.preventDefault();
+    if(e.target.name == "requiredSkillsCurrent"){
+      handleAddSkill();
+    }
+  }
 }
 
   return (
@@ -67,7 +80,8 @@ function AddProjectModel({setIsModelOpen}) {
             <input type="text"placeholder="E.g An E-Commerce Website" id="title"
             name="title"
             value={project.title}
-            onChange={handleChange}/>
+            onChange={handleChange}
+            onKeyDown={handleKeyPress}/>
           </div>
 
           <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
@@ -75,22 +89,30 @@ function AddProjectModel({setIsModelOpen}) {
           <textarea name="description" id="description" placeholder="Enter the description of your project...."
 
             value={project.description}
-            onChange={handleChange}></textarea>
+            onChange={handleChange}
+            onKeyDown={handleKeyPress}>
+            </textarea>
+
           </div>
 
           <div className={styles.modelRow}>
             <label htmlFor="budget">Budget</label>
-            <input type="number" placeholder= "E.g ₹1000" id="budget"
+            <input type="number"
+            placeholder= "E.g ₹1000" 
+            id="budget"
             name="budget"
             value={project.budget}
-            onChange={handleChange} />
+            onChange={handleChange}
+            onKeyDown={handleKeyPress}
+            />
           </div>
-
           <div className={styles.modelRow}>
             <label htmlFor="category">Category</label>
-            <select name=" category" id="category"
+            <select name="category"
+            id="category"
             value={project.category}
-            onChange={handleChange}>
+            onChange={handleChange}
+            onKeyDown={handleKeyPress}>
 
             <option value="" hidden>
             Select Category
@@ -103,16 +125,39 @@ function AddProjectModel({setIsModelOpen}) {
 
           <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
             <label htmlFor="requiredSkills">Required Skills</label>
-            <input type="text" id="requireSkills" 
+            <input
+            type="text"
+            id="requiredSkills"
+            name="requiredSkillsCurrent"
+            onKeyDown={handleKeyPress}
+            onChange={handleChange}
+            value={project.requiredSkillsCurrent}
+            placeholder="Press Enter to add skill...."
             />
+
+            {/* Show required skills */}
+            <div className={styles.requiredSkillsContainer}>
+
+              {project.requiredSkills.map((skill,index)=>(
+              <div key={index}>
+                  <span>{skill}</span>
+                  <X
+                  className={styles.removeSkill} 
+                  onClick={()=>removeSkill(index)}/>
+              </div>
+              ))}
+            </div>
           </div>
 
           <div className={`${styles.modelRow} ${styles.rowSpan2}`}>
             <label htmlFor="deadline">Deadline</label>
-            <input type="Date" id="deadline"
-             name="deadline"
+            <input
+            type="Date"
+            id="deadline"
+            name="deadline"
             value={project.deadline}
-            onChange={handleChange}/>
+            onChange={handleChange}
+            onKeyDown={handleKeyPress}/>
           </div>
         </div>
 
