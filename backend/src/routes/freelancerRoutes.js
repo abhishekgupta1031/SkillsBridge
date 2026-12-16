@@ -5,6 +5,7 @@ import {
   activeFreelancer,
   getFreelancerProfile,
   getAllFreelancers,
+  getMyApplication,
 } from "../controllers/freelancerControllers.js";
 import roleCheckMiddleware from "../middlewares/roleCheckMiddleware.js";
 
@@ -22,8 +23,14 @@ router.post(
   ]),
   asyncHandler(activeFreelancer),
 );
-router.get("/:id", asyncHandler(getFreelancerProfile));
 
+//  Route to get all applications of a freelancer
 router.get("/", asyncHandler(getAllFreelancers));
+router.get("/my-applications",
+  asyncHandler(authMiddleware),
+  asyncHandler(roleCheckMiddleware("freelancer")),
+  asyncHandler(getMyApplication),
+);
+router.get("/:id", asyncHandler(getFreelancerProfile));
 
 export default router;
