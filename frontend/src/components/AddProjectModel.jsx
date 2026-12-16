@@ -98,7 +98,7 @@ function handleKeyPress(e){
           <div className={styles.modelRow}>
             <label htmlFor="budget">Budget</label>
             <input type="number"
-            placeholder= "E.g ₹1000" 
+            placeholder= "E.g ₹1000"
             id="budget"
             name="budget"
             value={project.budget}
@@ -142,7 +142,7 @@ function handleKeyPress(e){
               <div key={index}>
                   <span>{skill}</span>
                   <X
-                  className={styles.removeSkill} 
+                  className={styles.removeSkill}
                   onClick={()=>removeSkill(index)}/>
               </div>
               ))}
