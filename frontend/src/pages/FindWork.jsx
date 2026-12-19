@@ -87,20 +87,28 @@ const categories = [
 const FindWork = () => {
   const [projectsData, setProjectsData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [pagination ,setPagination] = useState({page: 1, hasMoreData: false});
   const navigate = useNavigate();
+  
 
   async function getProjects() {
     setLoading(true);
-    const response = await api.get("/projects");
+    const response = await api.get(`/projects?page=${pagination.page} &limit=1`);
     const data = response.data.data;
+    const paginationData = response.data?.pagination;
     console.log(data);
-    setProjectsData(data);
+    setProjectsData([...projectsData, ...data]);
+    setPagination({ ...pagination, hasMoreData: paginationData.hasMoreData});
     setLoading(false);
+  }
+
+  function handleLoadMoreProjects(){
+    setPagination({ ...pagination,page:pagination.page});
   }
 
   useEffect(() => {
     getProjects();
-  }, []);
+  }, [pagination.page]);
 
   function formatPostedDate(createdDate) {
     // Logic to format date
@@ -219,10 +227,15 @@ const FindWork = () => {
             </article>
           ))}
         </section>
-
+        {pagination.hasMoreData && (
         <div className={styles.pagination}>
-          <button type="button">Load More Projects</button>
+          <button type="button"
+          onClick={handleLoadMoreProjects}
+          disabled={loading}
+          >
+          {loading ? "Loading... ": "Load More Projects"}</button>
         </div>
+        )}
       </main>
     </div>
   );

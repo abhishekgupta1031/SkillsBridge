@@ -15,7 +15,7 @@ function AddProjectModel({setIsModelOpen}) {
     description: "",
     budget:"",
     category:"",
-    requiredSkills: ["JavaScript", "TypeScript"],
+    requiredSkills: [],
     deadline: "",
     requiredSkillsCurrent: "",
   });
@@ -47,6 +47,16 @@ function AddProjectModel({setIsModelOpen}) {
     const response = await api.post("/projects",project);
     if(response.data?.success){
       alert("Project Added Successfully");
+      setProject({
+        title: "",
+        description: "",
+        budget:"",
+        category:"",
+        requiredSkills: [],
+        deadline: "",
+        requiredSkillsCurrent: "",
+      });
+      setIsModelOpen(false);
     }
     }catch (err){
       console.log(err);

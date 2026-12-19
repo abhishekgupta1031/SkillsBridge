@@ -22,6 +22,12 @@ function ApplyProjectModel({ projectId, setIsModelOpen }) {
     });
     if(response.data?.success){
         alert("Project Applied Successfully");
+        setApplyProjectData({
+            bidAmount: "",
+        completeDays: "",
+        proposalText: "",
+    });
+    setIsModelOpen(false);
     }
     } catch(err){
     console.log(err);

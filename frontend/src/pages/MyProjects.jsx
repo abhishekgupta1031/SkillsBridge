@@ -2,7 +2,6 @@ import styles from "./MyProjects.module.css";
 import AddProjectModel from "../components/AddProjectModel";
 import { useEffect, useState } from "react";
 import api from "../api/api";
-
 const projects = [
   {
     _id: "1",
@@ -120,50 +119,65 @@ const stats = [
 ];
 
 function MyProjects() {
+  const [isModelOpen, setIsModelOpen] = useState(false);
+  const [projects, setProjects] = useState([]);
 
-  const [isModelOpen, setIsModelOpen] =useState(false);
-  const [projects,setProjects] = useState([]);
-    async function getProjectsData(){
-      try{
-        const response = await api.get("/projects/my-projects");
-        console.log(response);
-        if (response.data.success){
-          setProjects(response.data?.data);
-        }
+  async function getProjectsData() {
+    try {
+      const response = await api.get("/projects/my-projects");
+      console.log(response);
+      if (response.data.success) {
+        setProjects(response.data?.data);
       }
-      catch(err){
-        console.log(err);
+    } catch (err) {
+      console.log(err);
     }
   }
-  useEffect(()=>{
+
+  useEffect(() => {
     getProjectsData();
-  },[]);
-  function getProfileUrl(Url){
-    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${Url}`;
+  }, []);
+
+  function getProfileUrl(url) {
+    const IMAGE_URL = `${import.meta.env.VITE_API_URL}/uploads/${url}`;
     return IMAGE_URL;
   }
-async function handleAcceptProposal(projectId,freelancerId){
-  try{
-    const response = await api.post("/projects/accept",{
-      projectId,
-      freelancerId,
-    });
-    if(response.data?.success){
-      alert("Project Accepted Successfully");
+
+  async function handleAcceptProposal(proposalId, freelancerId) {
+    try {
+      const response = await api.post("/projects/accept", {
+        proposalId,
+        freelancerId,
+      });
+      if (response.data?.success) {
+        alert("Project Accepted Successfully");
+      }
+    } catch (err) {
+      console.log(err);
+      alert("Error Accepting Proposal");
     }
-  } catch (err){
-    console.log(err);
-    alert("Error Accepting Proposal");
   }
-}
+
+  async function handleMarkProjectComplete(projectId) {
+    try {
+      const response = await api.post("/projects/mark-complete", { projectId });
+      console.log(response);
+    } catch (err) {
+      console.log(err);
+      alert("Some Error Occured");
+    }
+  }
+
   return (
     <div className={styles.page}>
-      {isModelOpen && <AddProjectModel
-      isModelOpen={isModelOpen}
-      setIsModelOpen={setIsModelOpen}/>}
+      {isModelOpen && (
+        <AddProjectModel
+          isModelOpen={isModelOpen}
+          setIsModelOpen={setIsModelOpen}
+        />
+      )}
 
       <div className={styles.container}>
-
         {/* Page Header */}
         <div className={styles.pageHeader}>
           <div>
@@ -175,8 +189,10 @@ async function handleAcceptProposal(projectId,freelancerId){
             </p>
           </div>
 
-          <button className={styles.uploadBtn}
-          onClick ={() => setIsModelOpen(true)}>
+          <button
+            className={styles.uploadBtn}
+            onClick={() => setIsModelOpen(true)}
+          >
             <span>+</span> Upload New Project
           </button>
         </div>
@@ -185,9 +201,7 @@ async function handleAcceptProposal(projectId,freelancerId){
         <div className={styles.statsGrid}>
           {stats.map((stat) => (
             <div className={styles.statCard} key={stat.label}>
-              <div
-                className={`${styles.statIcon} ${styles[stat.color]}`}
-              >
+              <div className={`${styles.statIcon} ${styles[stat.color]}`}>
                 {stat.icon}
               </div>
 
@@ -201,7 +215,6 @@ async function handleAcceptProposal(projectId,freelancerId){
 
         {/* Projects Section */}
         <div className={styles.projectsSection}>
-
           <div className={styles.sectionTop}>
             <div>
               <h2>Your Projects</h2>
@@ -209,8 +222,7 @@ async function handleAcceptProposal(projectId,freelancerId){
             </div>
 
             <div className={styles.applicantSummary}>
-              <span className={styles.applicantIcon}>♙</span>
-              3 Total Applicants
+              <span className={styles.applicantIcon}>♙</span>3 Total Applicants
             </div>
           </div>
 
@@ -226,12 +238,11 @@ async function handleAcceptProposal(projectId,freelancerId){
           <div className={styles.projectList}>
             {projects.map((project) => {
               const acceptedApplicant = project.applicants.find(
-                (applicant) => applicant.status === "accept"
+                (applicant) => applicant.status === "accept",
               );
 
               return (
                 <div className={styles.projectCard} key={project._id}>
-
                   {/* Project Header */}
                   <div className={styles.projectHeader}>
                     <div className={styles.projectTitleArea}>
@@ -258,9 +269,7 @@ async function handleAcceptProposal(projectId,freelancerId){
                   </div>
 
                   {/* Description */}
-                  <p className={styles.description}>
-                    {project.description}
-                  </p>
+                  <p className={styles.description}>{project.description}</p>
 
                   {/* Skills */}
                   <div className={styles.skills}>
@@ -273,9 +282,7 @@ async function handleAcceptProposal(projectId,freelancerId){
                   <div className={styles.projectDetails}>
                     <div>
                       <span>Budget</span>
-                      <strong>
-                        ₹{project.budget.toLocaleString("en-IN")}
-                      </strong>
+                      <strong>₹{project.budget.toLocaleString("en-IN")}</strong>
                     </div>
 
                     <div>
@@ -285,9 +292,7 @@ async function handleAcceptProposal(projectId,freelancerId){
 
                     <div>
                       <span>Proposals</span>
-                      <strong>
-                        {project.applicants.length} Applicants
-                      </strong>
+                      <strong>{project.applicants.length} Applicants</strong>
                     </div>
                   </div>
 
@@ -300,9 +305,18 @@ async function handleAcceptProposal(projectId,freelancerId){
                     </button>
 
                     {acceptedApplicant && (
-                      <span className={styles.hiredText}>
-                        ✓ Freelancer Hired
-                      </span>
+                      <div className={styles.acceptedApplicantContainer}>
+                        <span className={styles.hiredText}>
+                          ✓ Freelancer Hired
+                        </span>
+
+                        <button
+                          className={styles.markCompleteButton}
+                          onClick={() => handleMarkProjectComplete(project._id)}
+                        >
+                          Mark Completed
+                        </button>
+                      </div>
                     )}
                   </div>
 
@@ -310,9 +324,7 @@ async function handleAcceptProposal(projectId,freelancerId){
                   <div className={styles.applicantsSection}>
                     <div className={styles.applicantsHeader}>
                       <h4>Project Applicants</h4>
-                      <span>
-                        {project.applicants.length} Applications
-                      </span>
+                      <span>{project.applicants.length} Applications</span>
                     </div>
 
                     {project.applicants.length === 0 ? (
@@ -320,8 +332,8 @@ async function handleAcceptProposal(projectId,freelancerId){
                         <div>♙</div>
                         <h4>No applicants yet</h4>
                         <p>
-                          Freelancers who apply for this project
-                          will appear here.
+                          Freelancers who apply for this project will appear
+                          here.
                         </p>
                       </div>
                     ) : (
@@ -341,13 +353,9 @@ async function handleAcceptProposal(projectId,freelancerId){
                                 />
 
                                 <div>
-                                  <h4>
-                                    {applicant.freelancer.name}
-                                  </h4>
+                                  <h4>{applicant.freelancer.name}</h4>
 
-                                  <p>
-                                    {applicant.freelancer.expertise}
-                                  </p>
+                                  <p>{applicant.freelancer.expertise}</p>
 
                                   <small>
                                     {applicant.freelancer.experience}
@@ -360,13 +368,9 @@ async function handleAcceptProposal(projectId,freelancerId){
                               <div className={styles.bidInfo}>
                                 <span>Proposed Budget</span>
                                 <strong>
-                                  ₹{applicant.bidAmount.toLocaleString(
-                                    "en-IN"
-                                  )}
+                                  ₹{applicant.bidAmount.toLocaleString("en-IN")}
                                 </strong>
-                                <small>
-                                  {applicant.completeDays} Days
-                                </small>
+                                <small>{applicant.completeDays} Days</small>
                               </div>
                             </div>
 
@@ -387,14 +391,15 @@ async function handleAcceptProposal(projectId,freelancerId){
                               </span>
 
                               {applicant.status === "pending" && (
-                                <button className={styles.acceptBtn}
-                                  onClick={()=>
-                                  handleAcceptProposal(
-                                    project._id,
-                                    applicant._id, 
-                                  )
+                                <button
+                                  className={styles.acceptBtn}
+                                  onClick={() =>
+                                    handleAcceptProposal(
+                                      applicant._id,
+                                      applicant.freelancer._id,
+                                    )
                                   }
-                                  >
+                                >
                                   ✓ Accept Applicant
                                 </button>
                               )}
@@ -410,7 +415,6 @@ async function handleAcceptProposal(projectId,freelancerId){
                       </div>
                     )}
                   </div>
-
                 </div>
               );
             })}
