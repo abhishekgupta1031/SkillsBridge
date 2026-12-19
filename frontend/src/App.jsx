@@ -21,38 +21,66 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/login" element={<WithoutLoginAccessRoutes><Login/></WithoutLoginAccessRoutes>} />
-          <Route path="/register" element={<WithoutLoginAccessRoutes><Register/></WithoutLoginAccessRoutes>} />
-          <Route path="/find-work" element={<FindWork />} />
-          <Route path="/project/:projectId"
-          element={
-          <RoleBasedProtectedRoutes allowedRoles={["client", "freelancer"]}>
-            <ProjectDetails />
-            </RoleBasedProtectedRoutes>
+          <Route
+            path="/login"
+            element={
+              <WithoutLoginAccessRoutes>
+                <Login />
+              </WithoutLoginAccessRoutes>
             }
-            />
+          />
+          <Route
+            path="/register"
+            element={
+              <WithoutLoginAccessRoutes>
+                <Register />
+              </WithoutLoginAccessRoutes>
+            }
+          />
+          <Route path="/find-work" element={<FindWork />} />
+          <Route
+            path="/project/:projectId"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["client", "freelancer"]}>
+                <ProjectDetails />
+              </RoleBasedProtectedRoutes>
+            }
+          />
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/find-talent" element={<FindTalent />} />
-          <Route path="/become-freelancer"
-          element={
-          <RoleBasedProtectedRoutes allowedRoles={["Client"]}>
-          <BecomeFreelancer/>
-          </RoleBasedProtectedRoutes>
-          }
-          />
-          <Route path="/freelancer/:id"
-          element={
-          <RoleBasedProtectedRoutes allowedRoles={["freelancer", "client"]}>
-            <FreelancerProfile/>
-            </RoleBasedProtectedRoutes>
+          <Route
+            path="/become-freelancer"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["client"]}>
+                <BecomeFreelancer />
+              </RoleBasedProtectedRoutes>
             }
-            />
-          <Route path="/my-projects" 
-          element={
-          <RoleBasedProtectedRoutes allowedRoles={["client"]}> <MyProjects/></RoleBasedProtectedRoutes>} />
-          <Route path="/my-applications"
-          element={
-          <RoleBasedProtectedRoutes allowedRoles={["freelancer"]}> <MyApplications/></RoleBasedProtectedRoutes>}/>
+          />
+          <Route
+            path="/freelancer/:id"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["freelancer", "client"]}>
+                <FreelancerProfile />
+              </RoleBasedProtectedRoutes>
+            }
+          />
+          <Route
+            path="/my-projects"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["client"]}>
+                <MyProjects />
+              </RoleBasedProtectedRoutes>
+            }
+          />
+
+          <Route
+            path="/my-applications"
+            element={
+              <RoleBasedProtectedRoutes allowedRoles={["freelancer"]}>
+                <MyApplications />
+              </RoleBasedProtectedRoutes>
+            }
+          />
         </Routes>
       </BrowserRouter>
     </UserContextProvider>
