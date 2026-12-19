@@ -349,7 +349,7 @@ const MyApplications = () => {
             <h3>{selectedApplication.project.title}</h3>
 
             <div className={styles.modalDetails}>
-              <div>
+            <div>
                 <span>Client</span>
                 <strong>{selectedApplication?.project?.client?.name}</strong>
               </div>
