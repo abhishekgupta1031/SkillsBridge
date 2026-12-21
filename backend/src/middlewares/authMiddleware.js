@@ -1,22 +1,29 @@
+
 import jwt from "jsonwebtoken";
 
 async function authMiddleware(req, res, next) {
-  const token = req.cookies?.token;
+  try {
+    const token = req.cookies?.token;
 
-  // Checking if there is no token
-  if (!token) {
-    return res.status(404).send({ success: false, message: "Token Not Found" });
+    // Checking if there is no token
+    if (!token) {
+      return res.status(401).send({
+        success: false,
+        message: "Token Not Found",
+      });
+    }
+
+    // Decoding token
+    const userPayload = jwt.verify(token, process.env.JWT_SECRET);
+
+    req.user = userPayload;
+    next();
+  } catch (error) {
+    return res.status(401).send({
+      success: false,
+      message: "Invalid or Expired Token",
+    });
   }
-  // Decoding token
-  const userPayload = jwt.verify(token, process.env.JWT_SECRET);
-
-  if (!userPayload) {
-    return res.status(400).send({ success: false, message: "Invalid Token" });
-  }
-
-  // Storing userData inside the user key of req
-  req.user = userPayload;
-  next();
 }
 
 export default authMiddleware;

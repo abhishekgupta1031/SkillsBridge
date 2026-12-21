@@ -93,7 +93,7 @@ const FindWork = () => {
 
   async function getProjects() {
     setLoading(true);
-    const response = await api.get(`/projects?page=${pagination.page}&limit=1`);
+    const response = await api.get(`/projects?page=${pagination.page}`);
     const data = response.data.data;
     const paginationData = response.data?.pagination;
     console.log(data);

@@ -43,6 +43,8 @@ function UserContextProvider({ children }) {
       const response = await api.get("/auth/me");
       if (response.data.success) {
         setUser(response.data.data);
+      console.log(response.data)
+
       }
     } catch (err) {
       console.log(err);

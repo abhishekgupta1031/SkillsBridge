@@ -20,7 +20,7 @@ const applications = [
     status: "pending",
     appliedDate: "Dec 14, 2026",
     proposalText:
-    "I have experience building scalable e-commerce platforms using MERN stack. I can develop a fully responsive website with secure payment integration and an easy-to-use admin dashboard.",
+      "I have experience building scalable e-commerce platforms using MERN stack. I can develop a fully responsive website with secure payment integration and an easy-to-use admin dashboard.",
   },
   {
     id: 2,
@@ -142,21 +142,23 @@ const MyApplications = () => {
 
     return statusMap[status] || status;
   };
-   async function getData(){
-    try{
-        const response = await api.get("/freelancer/my-applications");
-        console.log(response);
-        if (response.data?.success){
-            setApplicationsData(response.data?.data)
-        }
+
+  async function getData() {
+    try {
+      const response = await api.get("/freelancer/my-applications");
+      console.log(response);
+      if (response.data?.success) {
+        setApplicationsData(response.data?.data);
+      }
     } catch (err) {
-        console.log(err);
-            alert("Error Fetching Data");
-        }
+      console.log(err);
+      alert("Error Fetching Data");
     }
-    useEffect(()=>{
-        getData();
-    },[]);
+  }
+
+  useEffect(() => {
+    getData();
+  }, []);
 
   return (
     <div className={styles.applicationsPage}>
@@ -251,11 +253,14 @@ const MyApplications = () => {
 
                       <div className={styles.clientInfo}>
                         <div className={styles.clientAvatar}>
-                         <span>
-                            {application?.project?.client?.name?.charAt(0)?.toUpperCase()}</span>
+                          <span>
+                            {application?.project?.client?.name
+                              ?.charAt(0)
+                              ?.toUpperCase()}
+                          </span>
                         </div>
 
-                        <span>{application?.project?.client.name}</span>
+                        <span>{application?.project?.client?.name}</span>
                         <span className={styles.dot}>•</span>
                         <span>{application.appliedDate}</span>
                       </div>
@@ -274,9 +279,11 @@ const MyApplications = () => {
                   </p>
 
                   <div className={styles.skills}>
-                    {application?.project?.requiredSkills?.map((skill) => (
-                      <span key={skill}>{skill}</span>
-                    ))}
+                    {application?.project?.requiredSkills?.map(
+                      (skill, index) => (
+                        <span key={index}>{skill}</span>
+                      ),
+                    )}
                   </div>
 
                   <div className={styles.cardBottom}>
@@ -349,14 +356,14 @@ const MyApplications = () => {
             <h3>{selectedApplication.project.title}</h3>
 
             <div className={styles.modalDetails}>
-            <div>
+              <div>
                 <span>Client</span>
                 <strong>{selectedApplication?.project?.client?.name}</strong>
               </div>
 
               <div>
                 <span>Your Bid</span>
-                <strong>${selectedApplication.bidAmount}</strong>
+                <strong>₹{selectedApplication.bidAmount}</strong>
               </div>
 
               <div>

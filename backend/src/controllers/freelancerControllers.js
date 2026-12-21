@@ -42,15 +42,21 @@ async function getAllFreelancers(req, res) {
   return res.send({ success: true, message: "Success", data: allFreelancers });
 }
 
-async function getMyApplication(req,res){
-  const freelancer = req.user.freelancer._id;
+async function getMyApplication(req, res) {
+  const freelancerId = req.user.freelancer._id;
   const allApplications = await proposalModel
-  .find({freelancer: freelancer})
-  .populate({
-    path: "project",
-    populate: {path: "client"},
-  });
-  return res.send({success: true, message: "success", data: allApplications});
+    .find({ freelancer: freelancerId })
+    .populate({
+      path: "project",
+      populate: { path: "client" },
+    });
+
+  return res.send({ success: true, message: "Success", data: allApplications });
 }
 
-export { activeFreelancer, getFreelancerProfile, getAllFreelancers, getMyApplication};
+export {
+  activeFreelancer,
+  getFreelancerProfile,
+  getAllFreelancers,
+  getMyApplication,
+};
