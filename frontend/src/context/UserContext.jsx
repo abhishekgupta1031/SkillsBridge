@@ -4,6 +4,7 @@ const UserContext = createContext();
 
 function UserContextProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   async function login(data) {
     try {
@@ -40,6 +41,7 @@ function UserContextProvider({ children }) {
 
   async function getMe() {
     try {
+      setLoading(true);
       const response = await api.get("/auth/me");
       if (response.data.success) {
         setUser(response.data.data);
@@ -48,6 +50,8 @@ function UserContextProvider({ children }) {
       }
     } catch (err) {
       console.log(err);
+    } finally{
+      setLoading(false);
     }
   }
 
@@ -66,7 +70,7 @@ function UserContextProvider({ children }) {
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, setUser, login, register, logout }}>
+    <UserContext.Provider value={{ user, setUser, login, register, logout,loading }}>
       {children}
     </UserContext.Provider>
   );
